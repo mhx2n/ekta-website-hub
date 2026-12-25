@@ -61,8 +61,7 @@ const LiveExamLeaderboard = () => {
       setParts(list);
       const ids = Array.from(new Set(list.map((p) => p.user_id)));
       if (ids.length) {
-        const { data: pr } = await supabase.from("profiles")
-          .select("user_id,full_name,avatar_url,batch_name").in("user_id", ids);
+        const { data: pr } = await supabase.rpc("get_profile_cards", { _user_ids: ids });
         const map: Record<string, ProfileLite> = {};
         (pr || []).forEach((x: any) => { map[x.user_id] = x; });
         setProfiles(map);

@@ -832,30 +832,15 @@ export async function fetchVisitorStats(): Promise<{
     async () => {
       const now = new Date();
       const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate()).toISOString();
-      const activeWindow = new Date(now.getTime() - 2 * 60 * 1000).toISOString();
-
-      // Count UNIQUE sessions (real visitors), not raw page-view rows
-      const { data: allData } = await supabase
-        .from("page_visits")
-        .select("session_id");
-      const totalUnique = new Set((allData || []).map((row) => row.session_id)).size;
-
-      const { data: todayData } = await supabase
-        .from("page_visits")
-        .select("session_id")
-        .gte("created_at", todayStart);
-      const todayUnique = new Set((todayData || []).map((row) => row.session_id)).size;
-
-      const { data: activeData } = await supabase
-        .from("page_visits")
-        .select("session_id")
-        .gte("created_at", activeWindow);
-      const activeUnique = new Set((activeData || []).map((row) => row.session_id)).size;
+      // Totals are counted on the server; visit rows themselves are admin-only.
+      const { data, error } = await supabase.rpc("get_visitor_stats", { _today_start: todayStart });
+      if (error) throw error;
+      const row = Array.isArray(data) ? data[0] : data;
 
       return {
-        totalVisits: totalUnique,
-        todayVisits: todayUnique,
-        activeNow: activeUnique,
+        totalVisits: Number(row?.total_visits ?? 0),
+        todayVisits: Number(row?.today_visits ?? 0),
+        activeNow: Number(row?.active_now ?? 0),
       };
     },
     () => ({

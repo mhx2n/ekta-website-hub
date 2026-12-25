@@ -893,6 +893,7 @@ export type Database = {
           session_id: string
           skipped: number
           total_questions: number
+          user_id: string | null
           wrong: number
         }
         ComputedFields: never
@@ -910,6 +911,7 @@ export type Database = {
           session_id: string
           skipped?: number
           total_questions?: number
+          user_id?: string | null
           wrong?: number
         }
         Update: {
@@ -926,6 +928,7 @@ export type Database = {
           session_id?: string
           skipped?: number
           total_questions?: number
+          user_id?: string | null
           wrong?: number
         }
         Relationships: []
@@ -1213,6 +1216,7 @@ export type Database = {
           section: string
           session_id: string
           user_answer: string
+          user_id: string | null
         }
         ComputedFields: never
         Insert: {
@@ -1230,6 +1234,7 @@ export type Database = {
           section?: string
           session_id: string
           user_answer?: string
+          user_id?: string | null
         }
         Update: {
           correct_answer?: string
@@ -1246,6 +1251,7 @@ export type Database = {
           section?: string
           session_id?: string
           user_answer?: string
+          user_id?: string | null
         }
         Relationships: []
       }
@@ -1262,6 +1268,23 @@ export type Database = {
       can_view_live_exam: { Args: { _live_exam_id: string }; Returns: boolean }
       can_view_section: { Args: { _section_id: string }; Returns: boolean }
       can_view_subject: { Args: { _subject_id: string }; Returns: boolean }
+      get_profile_cards: {
+        Args: { _user_ids: string[] }
+        Returns: {
+          avatar_url: string
+          batch_name: string
+          full_name: string
+          user_id: string
+        }[]
+      }
+      get_visitor_stats: {
+        Args: { _today_start: string }
+        Returns: {
+          active_now: number
+          today_visits: number
+          total_visits: number
+        }[]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -1270,6 +1293,10 @@ export type Database = {
         Returns: boolean
       }
       redeem_live_exam_code: { Args: { _code: string }; Returns: string }
+      sync_live_exam_status: {
+        Args: { _live_exam_id: string }
+        Returns: string
+      }
     }
     Enums: {
       app_role: "admin" | "moderator" | "user"

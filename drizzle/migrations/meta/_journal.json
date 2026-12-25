@@ -155,6 +155,13 @@
       "when": 1798164361265,
       "tag": "0021_schema_step_30",
       "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1798164588386,
+      "tag": "0022_tighten_open_access_rules",
+      "breakpoints": true
     }
   ]
 }

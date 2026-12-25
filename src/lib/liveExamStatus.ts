@@ -37,7 +37,7 @@ export async function syncLiveStatuses(exams: Array<{ id: string; start_time: st
   }
   await Promise.all(
     updates.map((u) =>
-      supabase.from("live_exams").update({ status: u.status }).eq("id", u.id).then(() => undefined, () => undefined),
+      supabase.rpc("sync_live_exam_status", { _live_exam_id: u.id }).then(() => undefined, () => undefined),
     ),
   );
   return updates;

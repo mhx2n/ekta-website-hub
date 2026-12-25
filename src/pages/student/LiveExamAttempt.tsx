@@ -56,7 +56,7 @@ const LiveExamAttempt = () => {
         return;
       }
       if (le.status !== "live") {
-        void supabase.from("live_exams").update({ status: "live" }).eq("id", le.id);
+        void supabase.rpc("sync_live_exam_status", { _live_exam_id: le.id });
         (le as any).status = "live";
       }
       if (!accessLoading && !canAccess(le.exam_id)) {
@@ -198,7 +198,7 @@ const LiveExamAttempt = () => {
     setAllParts((data || []) as Participant[]);
     const ids = Array.from(new Set((data || []).map((x: any) => x.user_id)));
     if (ids.length) {
-      const { data: pr } = await supabase.from("profiles").select("user_id,full_name,avatar_url").in("user_id", ids);
+      const { data: pr } = await supabase.rpc("get_profile_cards", { _user_ids: ids });
       const map: Record<string, Profile> = {};
       (pr || []).forEach((x: any) => { map[x.user_id] = x; });
       setProfiles(map);
