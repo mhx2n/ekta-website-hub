@@ -1,6 +1,6 @@
 name: Keep database active
 
-# Runs twice a day so the Supabase project never reaches 7 days without activity.
+# Runs twice a day so the backend never reaches 7 days without activity.
 on:
   schedule:
     - cron: "17 3,15 * * *"
@@ -11,9 +11,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     env:
-      SUPABASE_URL: https://tydnpavkacdmiudftdxz.supabase.co
+      SUPABASE_URL: https://c--6652ee4c-59f6-493d-be87-c6b683c56c1e-prod.lovable.cloud
       # Publishable key: safe to keep in code, it is already shipped in the website.
-      SUPABASE_KEY: sb_publishable_CdUTLqlVCkZ9uF06RBydgQ_8EvM7EgY
+      SUPABASE_KEY: sb_publishable_j_Lf26UfPtZjzVC84gGd0Q_qga5IcYk
     steps:
       - name: Read from the database
         run: |
@@ -23,7 +23,7 @@ jobs:
           echo "Database answered with status $code"
           if [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then
             cat /tmp/out.txt
-            echo "::error::The database did not answer. It may be paused: restore it in the Supabase dashboard."
+            echo "::error::The database did not answer. It may be paused: open the project in Lovable to wake it up."
             exit 1
           fi
 
