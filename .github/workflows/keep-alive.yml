@@ -1,0 +1,36 @@
+name: Keep database active
+
+# Runs twice a day so the Supabase project never reaches 7 days without activity.
+on:
+  schedule:
+    - cron: "17 3,15 * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      SUPABASE_URL: https://tydnpavkacdmiudftdxz.supabase.co
+      # Publishable key: safe to keep in code, it is already shipped in the website.
+      SUPABASE_KEY: sb_publishable_CdUTLqlVCkZ9uF06RBydgQ_8EvM7EgY
+    steps:
+      - name: Read from the database
+        run: |
+          code=$(curl -sS -m 30 --retry 3 --retry-all-errors -o /tmp/out.txt -w "%{http_code}" \
+            -H "apikey: $SUPABASE_KEY" \
+            "$SUPABASE_URL/rest/v1/site_settings?select=id&limit=1")
+          echo "Database answered with status $code"
+          if [ "$code" -lt 200 ] || [ "$code" -ge 300 ]; then
+            cat /tmp/out.txt
+            echo "::error::The database did not answer. It may be paused: restore it in the Supabase dashboard."
+            exit 1
+          fi
+
+      - name: Call the keep-alive function (optional)
+        continue-on-error: true
+        run: |
+          curl -sS -m 30 -w "\nstatus %{http_code}\n" \
+            -H "apikey: $SUPABASE_KEY" \
+            -H "Authorization: Bearer $SUPABASE_KEY" \
+            "$SUPABASE_URL/functions/v1/keep-alive"
