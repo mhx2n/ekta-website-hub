@@ -1,0 +1,203 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@import "@fontsource/noto-sans-bengali/400.css";
+@import "@fontsource/noto-sans-bengali/500.css";
+@import "@fontsource/noto-sans-bengali/600.css";
+@import "@fontsource/noto-sans-bengali/700.css";
+@import "@fontsource/hind-siliguri/400.css";
+@import "@fontsource/hind-siliguri/600.css";
+@import "@fontsource/hind-siliguri/700.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 220 20% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+
+    --primary: 210 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 30% 95%;
+    --secondary-foreground: 220 20% 20%;
+
+    --muted: 210 20% 96%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 200 80% 92%;
+    --accent-foreground: 210 80% 30%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 20% 90%;
+    --input: 210 20% 92%;
+    --ring: 210 100% 50%;
+
+    --radius: 1rem;
+
+    --glass-bg: 0 0% 100% / 0.6;
+    --glass-border: 0 0% 100% / 0.3;
+    --glass-shadow: 210 40% 70%;
+
+    --success: 145 65% 42%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 220 20% 8%;
+    --foreground: 210 20% 92%;
+
+    --card: 220 18% 12%;
+    --card-foreground: 210 20% 92%;
+
+    --popover: 220 18% 12%;
+    --popover-foreground: 210 20% 92%;
+
+    --primary: 210 100% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 210 20% 85%;
+
+    --muted: 220 15% 16%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 210 40% 20%;
+    --accent-foreground: 210 80% 75%;
+
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 18%;
+    --ring: 210 100% 55%;
+
+    --glass-bg: 220 18% 12% / 0.7;
+    --glass-border: 220 15% 20% / 0.5;
+    --glass-shadow: 220 30% 10%;
+
+    --success: 145 65% 45%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 55%;
+    --warning-foreground: 0 0% 100%;
+
+    --sidebar-background: 220 18% 10%;
+    --sidebar-foreground: 210 20% 85%;
+    --sidebar-primary: 210 100% 55%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 16%;
+    --sidebar-accent-foreground: 210 20% 85%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 210 100% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  img {
+    content-visibility: auto;
+  }
+
+  .math-text {
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+
+  .math-text-inline {
+    display: inline-block;
+    max-width: 100%;
+    vertical-align: -0.08em;
+    overflow: visible;
+  }
+
+  .math-text-display {
+    display: block;
+    max-width: 100%;
+    margin: 0.25rem 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .math-text .katex {
+    max-width: 100%;
+    font-size: 1.04em;
+    line-height: 1.25;
+    text-rendering: optimizeLegibility;
+  }
+
+  .math-text .katex-display {
+    margin: 0;
+    text-align: left;
+  }
+
+  .math-text .katex-html {
+    white-space: normal;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-[hsl(var(--glass-bg))] md:backdrop-blur-md border border-[hsl(var(--glass-border))] shadow-lg;
+  }
+
+  .glass-strong {
+    @apply bg-card md:bg-card/85 md:backdrop-blur-md border border-[hsl(var(--glass-border))] shadow-xl;
+  }
+
+  .glass-nav {
+    @apply bg-card md:backdrop-blur-xl border-b border-[hsl(var(--glass-border))] shadow-sm;
+  }
+
+
+  .glass-card {
+    @apply bg-card md:bg-[hsl(var(--glass-bg))] md:backdrop-blur-md border border-[hsl(var(--glass-border))] shadow-lg rounded-2xl hover:shadow-xl hover:-translate-y-0.5;
+    transition: transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.15s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .glass-card-static {
+    @apply bg-card md:bg-[hsl(var(--glass-bg))] md:backdrop-blur-md border border-[hsl(var(--glass-border))] shadow-lg rounded-2xl;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent;
+  }
+
+  .btn-glass {
+    @apply glass rounded-xl px-6 py-3 font-medium transition-all duration-300 hover:shadow-lg active:scale-[0.98];
+  }
+}
